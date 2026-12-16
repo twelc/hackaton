@@ -4,7 +4,7 @@ events {
 
 stream {
     map $ssl_preread_server_name $backend_pool {
-        $XRAY_DOMAIN eu_xray_server;
+        $XRAY_URL eu_xray_server;
         default local_site_backend;
     }
 
