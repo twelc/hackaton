@@ -29,6 +29,8 @@ stream {
 http {
 
     acme_client letsencrypt https://acme-v02.api.letsencrypt.org/directory;
+    acme_client duckdns https://acme-v02.api.letsencrypt.org/directory;
+
     resolver 127.0.0.11 ipv6=off;
 
     server {
@@ -54,4 +56,20 @@ http {
                 proxy_set_header X-Forwarded-Proto $scheme;
         }
     }
+
+    server {
+        listen       443 ssl;
+        http2 on;
+
+        server_name $CONFIG_URL;
+        acme duckdns;
+
+        ssl_certificate $acme_cert_duckdns;
+        ssl_certificate_key $acme_cert_key_duckdns;
+        location /configs/ {
+            alias /var/www/configs/;
+            charset utf-8;
+            
+        }
+ 
 }

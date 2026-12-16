@@ -17,6 +17,9 @@ services:
       # задаем переменные среды
       args:
         DOMAIN_URL: ${DOMAIN_URL}
+        XRAY_IP: ${XRAY_IP}
+        XRAY_URL: ${XRAY_URL}
+        CONFIG_URL: ${CONFIG_URL}
     env_file:
       - .env
     logging:
