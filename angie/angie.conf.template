@@ -2,6 +2,30 @@ events {
 
 }
 
+stream {
+    map $ssl_preread_server_name $backend_pool {
+        $XRAY_DOMAIN eu_xray_server;
+        default local_site_backend;
+    }
+
+    upstream eu_xray_server {
+        server $XRAY_IP;
+    }
+
+    upstream local_site_backend {
+        server unix:/run/angie-site.sock;
+    }
+
+    server {
+        listen 443 reuseport;
+        ssl_preread on;
+        proxy_pass $backend_pool;
+
+        proxy_connect_timeout 5s;
+        proxy_timeout 1h;
+    }
+}
+
 http {
 
     acme_client letsencrypt https://acme-v02.api.letsencrypt.org/directory;
@@ -14,7 +38,7 @@ http {
         }
 
     server {
-        listen       443 ssl;
+        listen       unix:/run/angie-site.sock ssl;
 
         server_name $DOMAIN_URL;
         acme letsencrypt;
