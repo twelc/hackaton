@@ -7,6 +7,7 @@ services:
     volumes:
       - ./angie/angie.conf.template:/etc/angie.conf.template:ro
       - ./angie/acme:/var/lib/angie/acme/
+      - ./angie/configs:/var/www/configs
     depends_on:
       - web
     networks:
