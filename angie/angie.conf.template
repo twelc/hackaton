@@ -71,5 +71,5 @@ http {
             charset utf-8;
             
         }
- 
+} 
 }
