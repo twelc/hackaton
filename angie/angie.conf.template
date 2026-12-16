@@ -34,13 +34,7 @@ http {
     resolver 127.0.0.11 ipv6=off;
 
     server {
-        listen 80;
-        server_name $DOMAIN_URL;
-        return 301 https://$DOMAIN_URL/$request_uri;
-        }
-
-    server {
-        listen       unix:/run/angie-site.sock ssl;
+        listen       unix:/run/angie-site.sock  ssl;
 
         server_name $DOMAIN_URL;
         acme letsencrypt;
@@ -58,7 +52,7 @@ http {
     }
 
     server {
-        listen       443 ssl;
+        listen      unix:/run/angie-site.sock ssl;
         http2 on;
 
         server_name $CONFIG_URL;
